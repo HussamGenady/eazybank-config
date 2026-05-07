@@ -1,0 +1,23 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  eurekaserver.yml  —  Eureka Server config served by Config Server
+# ─────────────────────────────────────────────────────────────────────────────
+
+server:
+  port: 8070
+
+eureka:
+  instance:
+    hostname: eureka-server
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  server:
+    wait-time-in-ms-when-sync-empty: 0
+    eviction-interval-timer-in-ms: 10000
+
+info:
+  app:
+    name: eureka-server
+    description: EazyBank Service Discovery

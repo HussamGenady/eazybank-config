@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  accounts-dev.yml  —  Accounts DEV profile overrides
+#  Activate with: SPRING_PROFILES_ACTIVE=dev
+# ─────────────────────────────────────────────────────────────────────────────
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/accountsdb?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8070/eureka/
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+
+logging:
+  level:
+    com.eazybank.accounts: DEBUG

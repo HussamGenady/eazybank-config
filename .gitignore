@@ -1,0 +1,4 @@
+# Never commit secrets
+.env
+*-secrets.yml
+*-credentials.yml

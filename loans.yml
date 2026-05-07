@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  loans.yml  —  Loans service base config (all profiles)
+# ─────────────────────────────────────────────────────────────────────────────
+
+server:
+  port: 8090
+
+spring:
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  sql:
+    init:
+      mode: always
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka-server:8070/eureka/
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /api-docs
+
+info:
+  app:
+    name: loans
+    description: EazyBank Loans Microservice
+
+logging:
+  level:
+    com.eazybank.loans: INFO

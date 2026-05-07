@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  gateway.yml  —  API Gateway config served by Config Server
+# ─────────────────────────────────────────────────────────────────────────────
+
+server:
+  port: 8072
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+          lower-case-service-id: true
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka-server:8070/eureka/
+
+# ── Resilience4j ─────────────────────────────────────────────────────────────
+resilience4j:
+  circuitbreaker:
+    instances:
+      accountsCircuitBreaker:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10000
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+      loansCircuitBreaker:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10000
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+      cardsCircuitBreaker:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10000
+        permitted-number-of-calls-in-half-open-state: 2
+        automatic-transition-from-open-to-half-open-enabled: true
+  timelimiter:
+    instances:
+      accountsCircuitBreaker:
+        timeout-duration: 4s
+      loansCircuitBreaker:
+        timeout-duration: 4s
+      cardsCircuitBreaker:
+        timeout-duration: 4s
+
+info:
+  app:
+    name: gateway-server
+    description: EazyBank API Gateway
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    com.eazybank.gatewayserver: DEBUG

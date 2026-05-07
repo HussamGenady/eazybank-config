@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  application.yml  —  SHARED DEFAULTS (all services inherit these)
+#  Repo: HussamGenady/eazybank-config
+# ─────────────────────────────────────────────────────────────────────────────
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+# Default tracing — overridden per-environment below
+management:
+  tracing:
+    sampling:
+      probability: 1.0    # 100% in dev; override to 0.1 in prod
+  zipkin:
+    tracing:
+      endpoint: http://zipkin:9411/api/v2/spans
+
+info:
+  app:
+    version: 1.0.0
+    developer: HussamGenady

@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  cards-prod.yml  —  Cards PROD profile overrides
+# ─────────────────────────────────────────────────────────────────────────────
+
+spring:
+  datasource:
+    url: ${CARDS_DB_URL}
+    username: ${CARDS_DB_USERNAME}
+    password: ${CARDS_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+management:
+  tracing:
+    sampling:
+      probability: 0.1
+  zipkin:
+    tracing:
+      endpoint: ${ZIPKIN_ENDPOINT:http://zipkin:9411/api/v2/spans}
+
+logging:
+  level:
+    com.eazybank.cards: WARN
+    org.springframework: WARN
