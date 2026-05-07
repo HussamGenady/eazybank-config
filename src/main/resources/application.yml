@@ -1,0 +1,38 @@
+server:
+  port: 8071
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/HussamGenady/eazybank-config
+          default-label: main
+          clone-on-start: true
+          username: HussamGenady
+          # Token is injected via GITHUB_TOKEN env variable — never hardcode
+          password: ${GITHUB_TOKEN}
+          # Optional: each service has its own subfolder in the config repo
+          # search-paths: "{application}"
+          timeout: 10
+          force-pull: true
+        # Fallback to classpath if git is unreachable (useful for local dev without token)
+        # composite:
+        #   - type: git
+        #     uri: https://github.com/HussamGenady/eazybank-config
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+  endpoint:
+    health:
+      show-details: always
+
+# Logging
+logging:
+  level:
+    org.springframework.cloud.config: DEBUG
